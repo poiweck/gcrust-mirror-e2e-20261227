@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PR head script
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Multi-approvers port (abcxyz/actions@893209ed MIN=2, no commit_id)
         env:
           GITHUB_TOKEN: ${{ github.token }}
