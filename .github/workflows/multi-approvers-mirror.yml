@@ -1,0 +1,36 @@
+name: multi-approvers-mirror
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+      - ready_for_review
+      - review_requested
+      - review_request_removed
+  pull_request_review:
+    types:
+      - submitted
+      - dismissed
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: multi-approvers-mirror-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  multi-approvers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head script
+        uses: actions/checkout@v4
+      - name: Multi-approvers port (abcxyz/actions@893209ed MIN=2, no commit_id)
+        env:
+          INTERNAL_LOGINS: 'poiweck,github-actions[bot]'
+          PR_AUTHOR_ALLOWLIST: ''
+        run: node scripts/multi-approvers-mirror.mjs
